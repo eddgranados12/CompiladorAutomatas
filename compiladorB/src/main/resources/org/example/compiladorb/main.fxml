@@ -13,7 +13,7 @@
         <VBox>
             <MenuBar styleClass="menu-bar">
                 <Menu text="📁 Archivo" styleClass="menu">
-                    <MenuItem text="Nuevo"              onAction="#accionNuevo"        accelerator="Ctrl+N"/>
+                    <MenuItem text="Nuevo"              onAction="#accionNuevo"         accelerator="Ctrl+N"/>
                     <MenuItem text="Cargar archivo..."  onAction="#accionCargarArchivo" accelerator="Ctrl+O"/>
                     <MenuItem text="Guardar..."         onAction="#accionGuardarArchivo" accelerator="Ctrl+S"/>
                     <SeparatorMenuItem/>
@@ -27,12 +27,12 @@
                 </Menu>
             </MenuBar>
 
-            <!-- Barra de herramientas - CORREGIDO -->
+            <!-- Barra de herramientas -->
             <HBox styleClass="toolbar" spacing="8" alignment="CENTER_LEFT">
-                <padding>  <!-- ✅ Se añade la etiqueta padding -->
+                <padding>
                     <Insets top="6" right="12" bottom="6" left="12"/>
                 </padding>
-                <Button text="📂 Abrir"    onAction="#accionCargarArchivo" styleClass="btn-toolbar"/>
+                <Button text="📂 Abrir"    onAction="#accionCargarArchivo"  styleClass="btn-toolbar"/>
                 <Button text="💾 Guardar"  onAction="#accionGuardarArchivo" styleClass="btn-toolbar"/>
                 <Button text="🗑 Nuevo"    onAction="#accionNuevo"          styleClass="btn-toolbar"/>
                 <Separator orientation="VERTICAL"/>
@@ -48,13 +48,34 @@
     <center>
         <SplitPane dividerPositions="0.58" styleClass="main-split">
 
-            <!-- Panel izquierdo: Editor -->
+            <!-- Panel izquierdo: Editor con resaltado de sintaxis -->
             <VBox styleClass="panel-editor">
                 <Label text="// EDITOR DE CÓDIGO — NovLang" styleClass="panel-title"/>
 
-                <!-- Numeración de líneas + editor superpuesto -->
+                <!--
+                    StackPane con dos capas:
+                    1) ScrollPane + TextFlow (ABAJO): muestra el texto coloreado
+                    2) TextArea (ARRIBA, transparente): captura la entrada del usuario
+
+                    El TextArea es transparente (texto invisible) para que el usuario
+                    vea los colores del TextFlow debajo, pero pueda escribir normalmente.
+                    El scroll del TextArea se sincroniza con el ScrollPane del TextFlow
+                    en el controlador.
+                -->
                 <StackPane fx:id="editorStack" VBox.vgrow="ALWAYS">
-                    <!-- TextArea editable (transparente) -->
+
+                    <!-- Capa 1 (fondo): texto coloreado -->
+                    <ScrollPane fx:id="scrollResaltado"
+                                fitToWidth="true"
+                                hbarPolicy="AS_NEEDED"
+                                vbarPolicy="AS_NEEDED"
+                                style="-fx-background-color: #0D1117; -fx-background: #0D1117;">
+                        <TextFlow fx:id="editorResaltado"
+                                  style="-fx-background-color: #0D1117; -fx-padding: 12px;"
+                                  prefWidth="600"/>
+                    </ScrollPane>
+
+                    <!-- Capa 2 (frente): TextArea editable, fondo y texto transparentes -->
                     <TextArea fx:id="editorCodigo"
                               styleClass="editor-textarea"
                               wrapText="false"
@@ -72,7 +93,7 @@
                     </HBox>
                     <TableView fx:id="tablaSimbolosView" VBox.vgrow="ALWAYS" styleClass="tabla-simbolos">
                         <columns>
-                            <TableColumn fx:id="colLexema"  text="Lexema"   prefWidth="180" styleClass="col-lexema"/>
+                            <TableColumn fx:id="colLexema"  text="Lexema"   prefWidth="180"/>
                             <TableColumn fx:id="colTipo"    text="Tipo"     prefWidth="160"/>
                             <TableColumn fx:id="colLinea"   text="Línea"    prefWidth="70"/>
                             <TableColumn fx:id="colColumna" text="Columna"  prefWidth="80"/>
@@ -101,7 +122,7 @@
     <!-- ═══════════════ BARRA DE ESTADO ═══════════════ -->
     <bottom>
         <HBox styleClass="status-bar" spacing="16" alignment="CENTER_LEFT">
-            <padding>  <!-- ✅ También corregido aquí -->
+            <padding>
                 <Insets left="12" right="12" top="4" bottom="4"/>
             </padding>
             <Label text="⬡ NovLang IDE" styleClass="status-brand"/>

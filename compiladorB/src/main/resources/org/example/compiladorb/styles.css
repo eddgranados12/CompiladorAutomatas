@@ -162,22 +162,36 @@
 }
 
 /* ── Editor de código ────────────────────────────────────────── */
+/*
+ * El TextArea editorCodigo es la capa SUPERIOR del StackPane.
+ * Su fondo y texto son TRANSPARENTES para que el TextFlow de abajo
+ * (con los colores del lexer) sea visible.
+ *
+ * El color real del texto lo gestiona configurarEditorOverlay() en Java.
+ * Aquí dejamos los estilos base y el caret blanco.
+ */
 .editor-textarea {
-    -fx-background-color: #0D1117;
-    -fx-text-fill: #E6EDF3;
+    -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-text-fill: transparent;                /* texto invisible → lo "ve" el TextFlow */
     -fx-font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", "Courier New", monospace;
     -fx-font-size: 14px;
-    -fx-highlight-fill: #1D4ED8;
-    -fx-highlight-text-fill: white;
+    -fx-highlight-fill: rgba(29, 78, 216, 0.45);
+    -fx-highlight-text-fill: transparent;
     -fx-padding: 12px;
     -fx-background-insets: 0;
     -fx-border-color: transparent;
     -fx-prompt-text-fill: #4B5563;
-    -fx-control-inner-background: #0D1117;
+}
+
+/* Caret (cursor de escritura): blanco para que sea visible sobre fondo oscuro */
+.editor-textarea .caret {
+    -fx-stroke: white;
+    -fx-fill: white;
 }
 
 .editor-textarea .content {
-    -fx-background-color: #0D1117;
+    -fx-background-color: transparent;
 }
 
 .editor-textarea:focused {
@@ -185,8 +199,9 @@
     -fx-effect: none;
 }
 
+/* Scrollbars del TextArea — siguen visibles para el usuario */
 .editor-textarea .scroll-pane {
-    -fx-background-color: #0D1117;
+    -fx-background-color: transparent;
 }
 
 .editor-textarea .scroll-bar {
@@ -204,6 +219,21 @@
 
 .editor-textarea .scroll-bar .thumb:hover {
     -fx-background-color: #4B5563;
+}
+
+/* ── ScrollPane del TextFlow de resaltado ────────────────────── */
+/*
+ * Este ScrollPane es la capa INFERIOR del StackPane.
+ * No tiene barras propias (las controla el TextArea de arriba).
+ */
+.scroll-resaltado {
+    -fx-background-color: #0D1117;
+    -fx-background: #0D1117;
+    -fx-border-color: transparent;
+}
+
+.scroll-resaltado .viewport {
+    -fx-background-color: #0D1117;
 }
 
 /* ── Tabla de símbolos ───────────────────────────────────────── */
@@ -330,7 +360,7 @@
     -fx-background-color: #30363D;
 }
 
-/* ── ScrollPane ──────────────────────────────────────────────── */
+/* ── ScrollPane genérico ─────────────────────────────────────── */
 .scroll-pane {
     -fx-background-color: transparent;
     -fx-background: transparent;
